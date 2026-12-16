@@ -156,19 +156,25 @@ export function DoctorBooking({ doctor }: { doctor: Doctor }) {
             </div>
           </div>
 
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
-            <h2 className="font-headline text-title-lg text-on-surface">Biography</h2>
-            <p className="font-body text-body-md text-on-surface-variant">{doctor.bio}</p>
-            <div className="flex flex-col gap-2">
-              <h3 className="font-label text-label-lg text-on-surface">Qualifications &amp; Affiliations</h3>
-              <div className="flex flex-wrap gap-2">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-5">
+            <div className="flex flex-col gap-2.5">
+              <h2 className="font-headline text-headline-sm text-on-surface">Biography</h2>
+              <p className="font-body text-body-md text-on-surface-variant max-w-prose">{doctor.bio}</p>
+            </div>
+            <div className="pt-5 border-t border-outline-variant flex flex-col gap-3">
+              <h2 className="font-headline text-headline-sm text-on-surface">Qualifications &amp; Affiliations</h2>
+              <ul className="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                <li className="flex items-start gap-2.5">
+                  <span className="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">school</span>
+                  <span><strong className="text-on-surface font-medium">{doctor.degrees}</strong> — {doctor.hospital}</span>
+                </li>
                 {doctor.focusAreas.map((f) => (
-                  <span key={f} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
-                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                    {f}
-                  </span>
+                  <li key={f} className="flex items-start gap-2.5">
+                    <span className="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">verified</span>
+                    <span>Clinical Focus: <strong className="text-on-surface font-medium">{f}</strong></span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
 

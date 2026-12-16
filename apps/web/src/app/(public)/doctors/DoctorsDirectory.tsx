@@ -4,38 +4,67 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Doctor } from "@/types";
 import { DoctorCard } from "@/components/domain/DoctorCard";
-import { inputClass } from "@/components/ui/primitives";
 
-const SPECIALTIES = ["Medicine Specialist", "Cardiologist", "Dermatologist", "Paediatrician"];
-const CITIES = ["Dhaka", "Chattogram"];
+const SPECIALTIES = [
+  { name: "Medicine Specialist", count: 34 },
+  { name: "Cardiologist", count: 18 },
+  { name: "Dermatologist", count: 14 },
+  { name: "Paediatrician", count: 22 },
+];
+
+const EXPERIENCE_OPTIONS = [
+  { id: "any", label: "Any experience", min: 0 },
+  { id: "5+", label: "5+ years", min: 5 },
+  { id: "10+", label: "10+ years", min: 10 },
+];
+
+const FEE_OPTIONS = [
+  { id: "any", label: "Any fee", max: 99999 },
+  { id: "under-700", label: "Under ৳700", max: 699 },
+  { id: "700-1000", label: "৳700 – ৳1,000", max: 1000 },
+];
 
 export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
   const [query, setQuery] = useState("");
-  const [specialty, setSpecialty] = useState("");
+  const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
+  const [expFilter, setExpFilter] = useState("any");
+  const [feeFilter, setFeeFilter] = useState("any");
   const [city, setCity] = useState("");
   const [todayOnly, setTodayOnly] = useState(false);
 
+  const toggleSpecialty = (name: string) =>
+    setSelectedSpecialties((prev) =>
+      prev.includes(name) ? prev.filter((s) => s !== name) : [...prev, name]
+    );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const minExp = EXPERIENCE_OPTIONS.find((e) => e.id === expFilter)?.min ?? 0;
+    const maxFee = FEE_OPTIONS.find((f) => f.id === feeFilter)?.max ?? 99999;
+
     return doctors.filter((d) => {
       if (q && !`${d.name} ${d.specialty} ${d.hospital} ${d.area}`.toLowerCase().includes(q)) return false;
-      if (specialty && d.specialty !== specialty) return false;
+      if (selectedSpecialties.length > 0 && !selectedSpecialties.includes(d.specialty)) return false;
+      if (d.experienceYears < minExp) return false;
+      if (d.fee > maxFee) return false;
       if (city && d.city !== city) return false;
       if (todayOnly && !d.availableToday) return false;
       return true;
     });
-  }, [doctors, query, specialty, city, todayOnly]);
+  }, [doctors, query, selectedSpecialties, expFilter, feeFilter, city, todayOnly]);
 
   const reset = () => {
     setQuery("");
-    setSpecialty("");
+    setSelectedSpecialties([]);
+    setExpFilter("any");
+    setFeeFilter("any");
     setCity("");
     setTodayOnly(false);
   };
 
   return (
     <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
-      <section className="flex flex-col gap-4 pb-5 sm:pb-6 border-b border-outline-variant">
+      <section className="flex flex-col gap-4 pb-5 border-b border-outline-variant">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
           <Link href="/" className="hover:text-primary">Home</Link>
           <span className="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
@@ -43,12 +72,14 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
         </nav>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">Find the Right Doctor for You</h1>
+            <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">
+              Find the Right Doctor for You
+            </h1>
             <p className="font-body text-body-md text-on-surface-variant">
-              Book a video consultation with BMDC-verified specialists in Dhaka and Chattogram.
+              Book instant video consultations or clinic appointments with BMDC-verified specialists.
             </p>
           </div>
-          <div className="w-full lg:w-[420px]">
+          <div className="w-full lg:w-[400px]">
             <label className="relative flex items-center">
               <span className="sr-only">Search doctors, specialties or hospitals</span>
               <span aria-hidden="true" className="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-title-lg pointer-events-none">search</span>
@@ -64,62 +95,105 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
         </div>
       </section>
 
-      {/* Filter bar */}
-      <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSpecialty("")}
-            className={`px-3 py-1.5 rounded-full font-label text-label-md border transition-colors duration-100 ${
-              specialty === ""
-                ? "bg-primary text-on-primary border-primary"
-                : "bg-surface text-on-surface-variant border-outline-variant hover:border-primary"
-            }`}
-          >
-            All Specialties
-          </button>
-          {SPECIALTIES.map((s) => (
+      {/* Stitch 2-column layout: Left Filters Sidebar + Right Doctor List */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside
+          aria-label="Doctor filters"
+          className="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-5"
+        >
+          <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
+            <h2 className="font-title text-title-md text-on-surface">Filters</h2>
             <button
-              key={s}
               type="button"
-              onClick={() => setSpecialty(specialty === s ? "" : s)}
-              className={`px-3 py-1.5 rounded-full font-label text-label-md border transition-colors duration-100 ${
-                specialty === s
-                  ? "bg-primary text-on-primary border-primary"
-                  : "bg-surface text-on-surface-variant border-outline-variant hover:border-primary"
-              }`}
+              onClick={reset}
+              className="font-label text-label-md text-primary hover:underline"
             >
-              {s}
+              Reset all
             </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2">
-            <span className="font-label text-label-md text-on-surface-variant">City</span>
-            <select value={city} onChange={(e) => setCity(e.target.value)} className={`${inputClass} !w-auto !py-1.5 !text-body-sm`}>
-              <option value="">All cities</option>
-              {CITIES.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <label className="flex items-center gap-2 font-body text-body-md text-on-surface cursor-pointer">
-            <input
-              type="checkbox"
-              checked={todayOnly}
-              onChange={(e) => setTodayOnly(e.target.checked)}
-              className="accent-primary"
-            />
-            Available today
-          </label>
-          <span className="ml-auto font-body text-body-sm text-on-surface-variant tabular-nums">
-            {filtered.length} doctor{filtered.length === 1 ? "" : "s"} found
-          </span>
-        </div>
-      </section>
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <section className="lg:col-span-8 flex flex-col gap-4 sm:gap-5">
+          {/* Specialty */}
+          <div className="flex flex-col gap-2.5">
+            <h3 className="font-label text-label-lg text-on-surface">Specialty</h3>
+            <div className="flex flex-col gap-2">
+              {SPECIALTIES.map((s) => (
+                <label key={s.name} className="flex items-center justify-between gap-2 text-body-md text-on-surface cursor-pointer">
+                  <span className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={selectedSpecialties.includes(s.name)}
+                      onChange={() => toggleSpecialty(s.name)}
+                      className="rounded border-outline-variant text-primary accent-primary"
+                    />
+                    <span>{s.name}</span>
+                  </span>
+                  <span className="text-body-sm text-on-surface-variant tabular-nums">{s.count}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Experience */}
+          <div className="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+            <h3 className="font-label text-label-lg text-on-surface">Experience</h3>
+            <div className="flex flex-col gap-2">
+              {EXPERIENCE_OPTIONS.map((e) => (
+                <label key={e.id} className="flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
+                  <input
+                    type="radio"
+                    name="exp"
+                    checked={expFilter === e.id}
+                    onChange={() => setExpFilter(e.id)}
+                    className="text-primary accent-primary"
+                  />
+                  <span>{e.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Consultation Fee */}
+          <div className="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+            <h3 className="font-label text-label-lg text-on-surface">Consultation Fee</h3>
+            <div className="flex flex-col gap-2">
+              {FEE_OPTIONS.map((f) => (
+                <label key={f.id} className="flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
+                  <input
+                    type="radio"
+                    name="fee"
+                    checked={feeFilter === f.id}
+                    onChange={() => setFeeFilter(f.id)}
+                    className="text-primary accent-primary"
+                  />
+                  <span className="tabular-nums">{f.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Availability */}
+          <div className="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+            <h3 className="font-label text-label-lg text-on-surface">Availability</h3>
+            <label className="flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
+              <input
+                type="checkbox"
+                checked={todayOnly}
+                onChange={(e) => setTodayOnly(e.target.checked)}
+                className="rounded border-outline-variant text-primary accent-primary"
+              />
+              <span>Available Today</span>
+            </label>
+          </div>
+        </aside>
+
+        {/* Right: Doctor Cards */}
+        <section className="lg:col-span-9 flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Showing <strong className="text-on-surface">{filtered.length}</strong> verified specialist{filtered.length === 1 ? "" : "s"}
+            </span>
+          </div>
+
           {filtered.length === 0 ? (
             <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-10 flex flex-col items-center gap-3 text-center">
               <span className="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
@@ -127,49 +201,18 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
               </span>
               <h2 className="font-title text-title-lg text-on-surface">No doctors match your filters</h2>
               <p className="font-body text-body-md text-on-surface-variant max-w-md">
-                Try another specialty or city, or reset all filters to see every doctor.
+                Try another specialty or fee range, or reset all filters to see every doctor.
               </p>
               <button type="button" onClick={reset} className="mt-1 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg">
                 Reset filters
               </button>
             </div>
           ) : (
-            filtered.map((d) => <DoctorCard key={d.id} doctor={d} />)
+            <div className="flex flex-col gap-4">
+              {filtered.map((d) => <DoctorCard key={d.id} doctor={d} />)}
+            </div>
           )}
         </section>
-
-        <aside className="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-24">
-          <div className="bg-primary-container border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
-            <h2 className="font-headline text-title-lg text-on-surface">How online consultation works</h2>
-            {[
-              { icon: "manage_search", title: "Choose your doctor", desc: "Compare BMDC registration, experience and fees." },
-              { icon: "event_available", title: "Book a time slot", desc: "Pick a convenient time. Pay the consultation fee." },
-              { icon: "video_call", title: "Join the video room", desc: "Test your camera, then join securely from the waiting room." },
-              { icon: "prescription", title: "Receive e-prescription", desc: "Order medicines with your digital Rx in one click." },
-            ].map((s, i) => (
-              <div key={s.title} className="flex items-start gap-3">
-                <span className="w-9 h-9 rounded-[8px] bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 relative">
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">{s.icon}</span>
-                  <span className="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-primary text-on-primary text-[10px] font-bold flex items-center justify-center tabular-nums">{i + 1}</span>
-                </span>
-                <span className="flex flex-col">
-                  <span className="font-label text-label-lg text-on-surface">{s.title}</span>
-                  <span className="font-body text-body-sm text-on-surface-variant">{s.desc}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-2">
-            <h3 className="font-title text-title-md text-on-surface">Need help booking?</h3>
-            <p className="font-body text-body-sm text-on-surface-variant">
-              Our care team is available 24/7 to help you find the right specialist.
-            </p>
-            <a href="tel:+8809600123456" className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline tabular-nums">
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-              +880 9600-123456
-            </a>
-          </div>
-        </aside>
       </div>
     </div>
   );

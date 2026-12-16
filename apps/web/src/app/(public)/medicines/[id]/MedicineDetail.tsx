@@ -18,6 +18,12 @@ export function MedicineDetail({
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState<"product" | "composition" | "manufacturer" | "usage" | "safety">("product");
   const [added, setAdded] = useState(false);
+  const gallery = [
+    { src: medicine.image, alt: `${medicine.brandName} pack` },
+    { src: "/images/med_tablet.jpg", alt: `${medicine.brandName} blister strip` },
+    { src: "/images/med_capsule.jpg", alt: `${medicine.brandName} sealed carton` },
+  ];
+  const [activeImg, setActiveImg] = useState(medicine.image);
 
   function handleAdd() {
     addItem(medicine, qty);
@@ -45,24 +51,44 @@ export function MedicineDetail({
       </nav>
 
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-        {/* Product visual */}
-        <div className="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={medicine.image}
-            alt={`${medicine.brandName} ${medicine.strength}`}
-            className="w-full h-64 sm:h-80 object-cover rounded-md bg-primary-container border border-outline-variant"
-          />
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {[
-              { icon: "verified", label: "DGDA approved" },
-              { icon: "local_shipping", label: "Fast delivery" },
-              { icon: "inventory_2", label: "Genuine batch" },
-            ].map((item) => (
-              <div key={item.label} className="flex flex-col items-center gap-1 p-2.5 rounded-[8px] bg-surface border border-outline-variant text-center">
-                <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">{item.icon}</span>
-                <span className="font-label text-label-sm text-on-surface-variant">{item.label}</span>
-              </div>
+        {/* Product visual + 3-thumbnail sub-image gallery (Stitch) */}
+        <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={activeImg}
+              alt={`${medicine.brandName} ${medicine.strength}`}
+              className="w-full h-64 sm:h-80 object-cover rounded-md bg-primary-container border border-outline-variant"
+            />
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {[
+                { icon: "verified", label: "DGDA approved" },
+                { icon: "local_shipping", label: "Fast delivery" },
+                { icon: "inventory_2", label: "Genuine batch" },
+              ].map((item) => (
+                <div key={item.label} className="flex flex-col items-center gap-1 p-2 rounded-[8px] bg-surface border border-outline-variant text-center">
+                  <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">{item.icon}</span>
+                  <span className="font-label text-label-sm text-on-surface-variant">{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            {gallery.map((g, idx) => (
+              <button
+                key={`${g.src}-${idx}`}
+                type="button"
+                onClick={() => setActiveImg(g.src)}
+                className={`bg-surface-container-lowest rounded-md p-1.5 transition-colors duration-100 ${
+                  activeImg === g.src
+                    ? "border-2 border-primary"
+                    : "border border-outline-variant hover:border-primary"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={g.src} alt={g.alt} className="w-full h-16 sm:h-20 object-cover rounded" />
+              </button>
             ))}
           </div>
         </div>

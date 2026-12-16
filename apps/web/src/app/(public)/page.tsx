@@ -333,21 +333,34 @@ export default async function HomePage() {
             </button>
           </form>
 
-          <div className="flex flex-col gap-2 pt-1">
+          <div className="flex flex-col gap-2.5 pt-1">
             <span className="font-label text-label-md text-on-surface-variant">Popular Categories</span>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
               {categories.map((c) => (
                 <Link
                   key={c.name}
                   href={`/medicines?category=${encodeURIComponent(c.name)}`}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface border border-outline-variant hover:border-primary hover:bg-primary-container/40 font-label text-label-md text-on-surface transition-colors duration-100"
+                  className="flex flex-col items-start gap-2 p-3 rounded-[8px] bg-surface border border-outline-variant hover:border-primary hover:bg-primary-container/30 transition-colors duration-100"
                 >
-                  <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
-                    {c.icon}
+                  <span className="w-8 h-8 rounded-[6px] bg-primary-container text-primary flex items-center justify-center">
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      {c.icon}
+                    </span>
                   </span>
-                  {c.name}
+                  <span className="font-label text-label-md text-on-surface leading-tight">{c.name}</span>
                 </Link>
               ))}
+              <Link
+                href="/medicines"
+                className="flex flex-col items-start gap-2 p-3 rounded-[8px] bg-surface border border-outline-variant hover:border-primary hover:bg-primary-container/30 transition-colors duration-100"
+              >
+                <span className="w-8 h-8 rounded-[6px] bg-primary-container text-primary flex items-center justify-center">
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    medical_services
+                  </span>
+                </span>
+                <span className="font-label text-label-md text-on-surface leading-tight">First Aid &amp; Care</span>
+              </Link>
             </div>
           </div>
         </section>

@@ -50,6 +50,8 @@ export function MedicinesCatalog({ medicines }: { medicines: Medicine[] }) {
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sort, setSort] = useState("popularity");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const pageSize = 6;
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -354,11 +356,56 @@ export function MedicinesCatalog({ medicines }: { medicines: Medicine[] }) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5 items-stretch">
-              {filtered.map((m) => (
-                <MedicineCard key={m.id} medicine={m} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5 items-stretch">
+                {filtered.slice((page - 1) * pageSize, page * pageSize).map((m) => (
+                  <MedicineCard key={m.id} medicine={m} />
+                ))}
+              </div>
+
+              <nav
+                aria-label="Pagination"
+                className="flex items-center justify-between pt-4 border-t border-outline-variant"
+              >
+                <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  Page {page} of {Math.max(1, Math.ceil(filtered.length / pageSize))}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="px-3 py-1.5 rounded-[8px] border border-outline-variant text-on-surface-variant disabled:opacity-50 font-label text-label-md"
+                  >
+                    Previous
+                  </button>
+                  {Array.from({ length: Math.max(1, Math.ceil(filtered.length / pageSize)) }, (_, i) => i + 1).map(
+                    (num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => setPage(num)}
+                        className={`px-3 py-1.5 rounded-[8px] font-label text-label-md tabular-nums ${
+                          page === num
+                            ? "bg-primary text-on-primary"
+                            : "bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary"
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    )
+                  )}
+                  <button
+                    type="button"
+                    disabled={page >= Math.ceil(filtered.length / pageSize)}
+                    onClick={() => setPage((p) => Math.min(Math.ceil(filtered.length / pageSize), p + 1))}
+                    className="px-3 py-1.5 rounded-[8px] bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary disabled:opacity-50 font-label text-label-md"
+                  >
+                    Next
+                  </button>
+                </div>
+              </nav>
+            </>
           )}
 
           <p className="font-body text-body-sm text-on-surface-variant text-center">
