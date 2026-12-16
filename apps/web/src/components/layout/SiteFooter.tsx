@@ -3,8 +3,8 @@ import { Logo } from "@/components/ui/Logo";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-surface-container-lowest border-t border-outline-variant mt-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-surface-container-lowest border-t border-outline-variant mt-12">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div className="flex flex-col gap-3">
           <Logo />
           <p className="font-body text-body-md text-on-surface-variant max-w-xs">
@@ -77,7 +77,7 @@ export function SiteFooter() {
               <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
                 location_on
               </span>
-              <span>Road 27, Dhanmondi, Dhaka 1209, Bangladesh</span>
+              <span>House 42, Road 11, Banani, Dhaka 1213</span>
             </span>
             <span className="flex items-start gap-2">
               <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">
@@ -90,7 +90,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-outline-variant">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant">
           <span>© 2026 DAOWA Healthcare Ltd. All rights reserved.</span>
           <span className="flex items-center gap-4">
             <Link href="/#articles" className="hover:text-primary">

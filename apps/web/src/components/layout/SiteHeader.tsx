@@ -117,7 +117,7 @@ export function SiteHeader() {
       className="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant"
     >
       {/* Desktop header */}
-      <div className="max-w-[1440px] mx-auto px-8 h-16 lg:flex hidden items-center justify-between gap-6">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 lg:flex hidden items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Primary navigation" className="flex items-center gap-1">
           {navItems.map((item) => {

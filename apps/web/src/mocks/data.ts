@@ -30,7 +30,7 @@ export const medicines: Medicine[] = [
     stock: 120,
     packSize: "10 extended-release tablets",
     dosageForm: "Tablet",
-    image: "/images/med_tablet.svg",
+    image: "/images/med_tablet.jpg",
     rating: 4.8,
     reviews: 312,
     description:
@@ -54,7 +54,7 @@ export const medicines: Medicine[] = [
     stock: 64,
     packSize: "10 capsules",
     dosageForm: "Capsule",
-    image: "/images/med_capsule.svg",
+    image: "/images/med_capsule.jpg",
     rating: 4.7,
     reviews: 128,
     description:
@@ -78,7 +78,7 @@ export const medicines: Medicine[] = [
     stock: 38,
     packSize: "10 tablets",
     dosageForm: "Tablet",
-    image: "/images/med_tablet.svg",
+    image: "/images/med_tablet.jpg",
     rating: 4.6,
     reviews: 74,
     description:
@@ -101,7 +101,7 @@ export const medicines: Medicine[] = [
     stock: 9,
     packSize: "20 tablets",
     dosageForm: "Tablet",
-    image: "/images/med_bottle.svg",
+    image: "/images/med_bottle.jpg",
     rating: 4.8,
     reviews: 205,
     description:
@@ -124,7 +124,7 @@ export const medicines: Medicine[] = [
     stock: 75,
     packSize: "10 tablets",
     dosageForm: "Tablet",
-    image: "/images/med_tablet.svg",
+    image: "/images/med_tablet.jpg",
     rating: 4.5,
     reviews: 91,
     description:
@@ -147,7 +147,7 @@ export const medicines: Medicine[] = [
     stock: 52,
     packSize: "15 tablets",
     dosageForm: "Tablet",
-    image: "/images/med_capsule.svg",
+    image: "/images/med_capsule.jpg",
     rating: 4.7,
     reviews: 118,
     description:
@@ -170,7 +170,7 @@ export const medicines: Medicine[] = [
     stock: 200,
     packSize: "10 tablets",
     dosageForm: "Tablet",
-    image: "/images/med_tablet.svg",
+    image: "/images/med_tablet.jpg",
     rating: 4.8,
     reviews: 420,
     description:
@@ -194,7 +194,7 @@ export const medicines: Medicine[] = [
     stock: 41,
     packSize: "10 capsules",
     dosageForm: "Capsule",
-    image: "/images/med_bottle.svg",
+    image: "/images/med_bottle.jpg",
     rating: 4.6,
     reviews: 64,
     description:

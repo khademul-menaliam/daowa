@@ -191,9 +191,9 @@ export default async function HomePage() {
             <div className="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero_doctor.svg"
+                src="/images/hero_doctor.jpg"
                 alt="DAOWA physician ready for patient care"
-                className="w-full h-48 sm:h-64 lg:h-[300px] object-cover"
+                className="w-full h-48 sm:h-64 lg:h-[300px] object-cover object-top"
               />
             </div>
           </div>
