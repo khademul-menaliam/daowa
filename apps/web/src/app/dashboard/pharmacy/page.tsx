@@ -26,7 +26,7 @@ export default async function PharmacyDashboardPage() {
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-headline-md text-on-surface">Lazz Pharma</h1>
           <p className="font-body text-body-md text-on-surface-variant">
-            Pharmacy Manager Dashboard · DGDA License #DG-2019-48211
+            Multi-Branch Pharmacy Overview · DGDA License #DG-2019-48211
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@ export default async function PharmacyDashboardPage() {
           <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="font-headline text-title-lg text-on-surface">Sales Overview</h2>
+                <h2 className="font-headline text-title-lg text-on-surface">7-Day Sales Revenue</h2>
                 <p className="font-body text-body-sm text-on-surface-variant">Last 7 days · Dhanmondi 27 branch</p>
               </div>
               <span className="font-headline text-title-lg font-bold text-on-surface tabular-nums">৳2,48,600</span>
@@ -91,7 +91,7 @@ export default async function PharmacyDashboardPage() {
         <aside className="xl:col-span-4 flex flex-col gap-6">
           <section id="inventory-alerts" className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-title text-title-md text-on-surface">Low Stock Alerts</h2>
+              <h2 className="font-title text-title-md text-on-surface">Inventory &amp; Batch Alerts</h2>
               <Badge variant="error">{lowStock.length} items</Badge>
             </div>
             {lowStock.map((p) => (
@@ -109,7 +109,7 @@ export default async function PharmacyDashboardPage() {
           </section>
 
           <section id="branches" className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
-            <h2 className="font-title text-title-md text-on-surface">Branches</h2>
+            <h2 className="font-title text-title-md text-on-surface">Branch Comparison</h2>
             {[
               { name: "Dhanmondi 27", city: "Dhaka", status: "Active" },
               { name: "Gulshan 2", city: "Dhaka", status: "Active" },

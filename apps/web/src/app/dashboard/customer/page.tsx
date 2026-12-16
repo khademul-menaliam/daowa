@@ -134,10 +134,10 @@ export default async function CustomerDashboardPage() {
             </div>
           </section>
 
-          {/* Prescriptions */}
+          {/* Prescriptions / Private Health Vault */}
           <section id="prescriptions" className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-headline text-title-lg text-on-surface">My Prescriptions</h2>
+              <h2 className="font-headline text-title-lg text-on-surface">Private Health Vault</h2>
               <span className="font-body text-body-sm text-on-surface-variant tabular-nums">{prescriptions.length} records</span>
             </div>
             <div className="overflow-x-auto">
@@ -219,6 +219,21 @@ export default async function CustomerDashboardPage() {
                 </Link>
               </div>
             ))}
+          </section>
+
+          <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-title text-title-md text-on-surface">Notifications</h2>
+              <Badge variant="primary">2 new</Badge>
+            </div>
+            <div className="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+              <p className="p-2.5 rounded-[8px] bg-surface border border-outline-variant">
+                Your order <span className="font-medium text-on-surface">ORD-2026-4812</span> is out for delivery from Lazz Pharma.
+              </p>
+              <p className="p-2.5 rounded-[8px] bg-surface border border-outline-variant">
+                Video consultation with <span className="font-medium text-on-surface">Dr. Farhana Rahman</span> starts tomorrow at 04:30 PM.
+              </p>
+            </div>
           </section>
 
           <section className="bg-primary-container border border-outline-variant rounded-lg p-5 flex flex-col gap-2">

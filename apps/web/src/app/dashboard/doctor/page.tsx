@@ -20,7 +20,7 @@ export default async function DoctorDashboardPage() {
               <Badge variant="mint" icon="verified">BMDC Verified</Badge>
             </div>
             <p className="font-body text-body-md text-on-surface-variant">
-              Medicine Specialist · BMDC Reg. No. 78211
+              Clinical Practice Overview · Medicine Specialist · BMDC Reg. No. 78211
             </p>
           </div>
         </div>
@@ -45,8 +45,8 @@ export default async function DoctorDashboardPage() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <section id="schedule" className="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-headline text-title-lg text-on-surface">This Week&apos;s Schedule</h2>
-            <span className="font-body text-body-sm text-on-surface-variant">15 – 21 Dec 2026</span>
+            <h2 className="font-headline text-title-lg text-on-surface">Weekly Consultation Volume</h2>
+            <span className="font-body text-body-sm text-on-surface-variant">December 2026 · 15 – 21 Dec</span>
           </div>
           <div className="grid grid-cols-7 gap-2">
             {[
@@ -105,6 +105,18 @@ export default async function DoctorDashboardPage() {
             <Link href="/consult/c-1001/completed" className="font-label text-label-md text-primary hover:underline">
               View digital prescription format →
             </Link>
+          </section>
+
+          <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
+            <h2 className="font-headline text-title-lg text-on-surface">Recent Patient Activity</h2>
+            <div className="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
+              <p className="p-2.5 rounded-[8px] bg-surface border border-outline-variant">
+                Signed digital Rx for <span className="font-medium text-on-surface">Tanvir Ahmed</span> · 12 mins ago
+              </p>
+              <p className="p-2.5 rounded-[8px] bg-surface border border-outline-variant">
+                Completed 14m video consult with <span className="font-medium text-on-surface">Sadia Islam</span> · 1 hr ago
+              </p>
+            </div>
           </section>
 
           <section className="bg-primary-container border border-outline-variant rounded-lg p-5 flex flex-col gap-2">

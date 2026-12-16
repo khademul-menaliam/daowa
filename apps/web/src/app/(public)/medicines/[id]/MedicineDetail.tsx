@@ -204,14 +204,15 @@ export function MedicineDetail({
         <div className="p-5 sm:p-6 font-body text-body-md text-on-surface-variant max-w-3xl">
           {tab === "description" && (
             <div className="flex flex-col gap-3">
+              <h3 className="font-title text-title-md text-on-surface">Product Overview</h3>
               <p>{medicine.description}</p>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="p-3 rounded-[8px] bg-surface border border-outline-variant">
-                  <dt className="font-label text-label-md text-on-surface-variant">Generic name</dt>
-                  <dd className="font-title text-title-md text-on-surface">{medicine.genericName}</dd>
+                  <dt className="font-label text-label-md text-on-surface-variant">Active &amp; Excipient Composition</dt>
+                  <dd className="font-title text-title-md text-on-surface">{medicine.genericName} ({medicine.strength})</dd>
                 </div>
                 <div className="p-3 rounded-[8px] bg-surface border border-outline-variant">
-                  <dt className="font-label text-label-md text-on-surface-variant">Manufacturer</dt>
+                  <dt className="font-label text-label-md text-on-surface-variant">Manufacturer Details</dt>
                   <dd className="font-title text-title-md text-on-surface">{medicine.manufacturer}</dd>
                 </div>
                 <div className="p-3 rounded-[8px] bg-surface border border-outline-variant">
@@ -227,7 +228,7 @@ export function MedicineDetail({
           )}
           {tab === "dosage" && (
             <div className="flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-surface">How to take {medicine.brandName}</h3>
+              <h3 className="font-title text-title-md text-on-surface">Approved Usage Information</h3>
               <p>{medicine.dosage}</p>
               <p className="text-body-sm">
                 Always follow your doctor&apos;s or pharmacist&apos;s advice. This information is for general guidance only.
@@ -250,10 +251,36 @@ export function MedicineDetail({
           )}
           {tab === "storage" && (
             <div className="flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-surface">Storage instructions</h3>
+              <h3 className="font-title text-title-md text-on-surface">Safety &amp; Storage Information</h3>
               <p>{medicine.storage}</p>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Branch Stock Availability (Stitch) */}
+      <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-headline text-title-lg text-on-surface">Branch Stock Availability</h2>
+            <p className="font-body text-body-sm text-on-surface-variant">
+              Live inventory across DGDA-licensed DAOWA partner pharmacies in Dhaka.
+            </p>
+          </div>
+          <Badge variant="primary">Delivery Availability: 35–45 mins</Badge>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            { branch: "Lazz Pharma — Dhanmondi 27", stock: "In Stock (48 packs)", eta: "35 min delivery" },
+            { branch: "Tamanna Pharmacy — Gulshan 2", stock: "In Stock (32 packs)", eta: "45 min delivery" },
+            { branch: "Arogga Care — Banani", stock: "In Stock (19 packs)", eta: "40 min delivery" },
+          ].map((b) => (
+            <div key={b.branch} className="p-3.5 rounded-[8px] bg-surface border border-outline-variant flex flex-col gap-1">
+              <span className="font-title text-title-md text-on-surface">{b.branch}</span>
+              <span className="font-label text-label-md text-primary">{b.stock}</span>
+              <span className="font-body text-body-sm text-on-surface-variant">{b.eta}</span>
+            </div>
+          ))}
         </div>
       </section>
 

@@ -157,10 +157,10 @@ export function DoctorBooking({ doctor }: { doctor: Doctor }) {
           </div>
 
           <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
-            <h2 className="font-headline text-title-lg text-on-surface">About {doctor.name}</h2>
+            <h2 className="font-headline text-title-lg text-on-surface">Biography</h2>
             <p className="font-body text-body-md text-on-surface-variant">{doctor.bio}</p>
             <div className="flex flex-col gap-2">
-              <h3 className="font-label text-label-lg text-on-surface">Focus areas</h3>
+              <h3 className="font-label text-label-lg text-on-surface">Qualifications &amp; Affiliations</h3>
               <div className="flex flex-wrap gap-2">
                 {doctor.focusAreas.map((f) => (
                   <span key={f} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
@@ -173,7 +173,7 @@ export function DoctorBooking({ doctor }: { doctor: Doctor }) {
           </div>
 
           <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">
-            <h2 className="font-headline text-title-lg text-on-surface">Patient reviews</h2>
+            <h2 className="font-headline text-title-lg text-on-surface">Patient Reviews</h2>
             {[
               { name: "Rumana Akter", date: "10 Dec 2026", text: "Very patient and explained everything clearly. The video consultation started on time." },
               { name: "Imran Chowdhury", date: "28 Nov 2026", text: "Good experience. The digital prescription was easy to use at the pharmacy." },

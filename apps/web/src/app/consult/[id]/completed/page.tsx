@@ -162,8 +162,14 @@ export default function ConsultationCompletedPage() {
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"
                 >
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
-                  Download Prescription (Demo)
+                  View Rx PDF
                 </button>
+                <Link
+                  href="/"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-surface text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low"
+                >
+                  Return to Home
+                </Link>
               </div>
             </div>
 

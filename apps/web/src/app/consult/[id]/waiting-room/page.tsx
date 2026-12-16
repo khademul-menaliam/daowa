@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { Avatar } from "@/components/ui/primitives";
+import { Avatar, Badge } from "@/components/ui/primitives";
 
 export default function WaitingRoomPage() {
   const [seconds, setSeconds] = useState(0);
@@ -125,7 +125,10 @@ export default function WaitingRoomPage() {
           </div>
 
           <div className="bg-primary-container border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
-            <h2 className="font-title text-title-md text-on-surface">Before you join</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-title text-title-md text-on-surface">Pre-Consultation Checklist</h2>
+              <Badge variant="primary">Estimated Wait: ~2 minutes</Badge>
+            </div>
             {[
               "Use headphones for clearer audio.",
               "Sit in a quiet, well-lit room, facing a window or lamp.",
