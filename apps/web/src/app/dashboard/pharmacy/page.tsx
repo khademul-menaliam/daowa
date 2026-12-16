@@ -26,7 +26,7 @@ export default async function PharmacyDashboardPage() {
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-headline-md text-on-surface">Lazz Pharma</h1>
           <p className="font-body text-body-md text-on-surface-variant">
-            Business Admin Dashboard · DGDA License #DG-2019-48211
+            Pharmacy Manager Dashboard · DGDA License #DG-2019-48211
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

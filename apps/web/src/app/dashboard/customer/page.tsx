@@ -27,7 +27,7 @@ export default async function CustomerDashboardPage() {
       <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-headline-md text-on-surface">
-            Assalamu alaikum, Tanvir
+            Welcome back, Tanvir Ahmed
           </h1>
           <p className="font-body text-body-md text-on-surface-variant">
             Here is a quick view of your orders, consultations and prescriptions.

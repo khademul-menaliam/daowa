@@ -233,7 +233,7 @@ export function PosTerminal({ products }: { products: PosProduct[] }) {
         <aside className="lg:col-span-5 xl:col-span-4 border-t lg:border-t-0 lg:border-l border-outline-variant bg-surface-container-lowest flex flex-col min-h-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)]">
           <div className="p-4 sm:p-5 border-b border-outline-variant flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-headline text-title-lg text-on-surface">Current Sale</h2>
+              <h2 className="font-headline text-title-lg text-on-surface">Current Sale Cart</h2>
               <div className="flex items-center gap-2">
                 <Badge variant="primary">{itemCount} item{itemCount === 1 ? "" : "s"}</Badge>
                 {lines.length > 0 && (

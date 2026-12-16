@@ -43,7 +43,7 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
         </nav>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">Find a Doctor</h1>
+            <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">Find the Right Doctor for You</h1>
             <p className="font-body text-body-md text-on-surface-variant">
               Book a video consultation with BMDC-verified specialists in Dhaka and Chattogram.
             </p>

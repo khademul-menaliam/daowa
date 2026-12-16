@@ -20,7 +20,7 @@ const roleConfig: Record<
 > = {
   customer: {
     label: "Patient Dashboard",
-    name: "Tanvir Hasan",
+    name: "Tanvir Ahmed",
     nav: [
       { label: "Overview", href: "/dashboard/customer", icon: "dashboard" },
       { label: "Medicines", href: "/medicines", icon: "medication" },
@@ -69,8 +69,8 @@ const roleConfig: Record<
     ],
   },
   admin: {
-    label: "Super Admin Console",
-    name: "DAOWA Admin",
+    label: "Super Admin · /admin",
+    name: "Nafisa Rahman",
     nav: [
       { label: "Overview", href: "/dashboard/admin", icon: "dashboard" },
       { label: "Pharmacy Portal", href: "/pharmacy/login", icon: "storefront" },
