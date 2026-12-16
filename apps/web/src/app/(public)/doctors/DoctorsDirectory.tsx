@@ -31,6 +31,8 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
   const [feeFilter, setFeeFilter] = useState("any");
   const [city, setCity] = useState("");
   const [todayOnly, setTodayOnly] = useState(false);
+  const [page, setPage] = useState(1);
+  const pageSize = 6;
 
   const toggleSpecialty = (name: string) =>
     setSelectedSpecialties((prev) =>
@@ -208,9 +210,56 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-              {filtered.map((d) => <DoctorCard key={d.id} doctor={d} />)}
-            </div>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                {filtered.slice((page - 1) * pageSize, page * pageSize).map((d) => (
+                  <DoctorCard key={d.id} doctor={d} />
+                ))}
+              </div>
+
+              <nav
+                aria-label="Pagination"
+                className="flex items-center justify-between pt-4 border-t border-outline-variant"
+              >
+                <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  Page {page} of {Math.max(1, Math.ceil(filtered.length / pageSize))}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="px-3 py-1.5 rounded-[8px] border border-outline-variant text-on-surface-variant disabled:opacity-50 font-label text-label-md"
+                  >
+                    Previous
+                  </button>
+                  {Array.from({ length: Math.max(1, Math.ceil(filtered.length / pageSize)) }, (_, i) => i + 1).map(
+                    (num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => setPage(num)}
+                        className={`px-3 py-1.5 rounded-[8px] font-label text-label-md tabular-nums ${
+                          page === num
+                            ? "bg-primary text-on-primary"
+                            : "bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary"
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    )
+                  )}
+                  <button
+                    type="button"
+                    disabled={page >= Math.ceil(filtered.length / pageSize)}
+                    onClick={() => setPage((p) => Math.min(Math.ceil(filtered.length / pageSize), p + 1))}
+                    className="px-3 py-1.5 rounded-[8px] bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary disabled:opacity-50 font-label text-label-md"
+                  >
+                    Next
+                  </button>
+                </div>
+              </nav>
+            </>
           )}
         </section>
       </div>
