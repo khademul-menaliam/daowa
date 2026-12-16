@@ -4,88 +4,64 @@ import { Avatar, Badge } from "@/components/ui/primitives";
 
 export function DoctorCard({ doctor }: { doctor: Doctor }) {
   return (
-    <article className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4 hover:border-primary transition-colors duration-100">
-      <div className="flex items-start gap-4">
-        <Avatar name={doctor.name} src={doctor.photo || undefined} size={64} />
+    <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5 shadow-sm hover:border-primary transition-colors duration-100 flex flex-col justify-between gap-4">
+      <div className="flex items-start gap-3.5">
+        <Avatar name={doctor.name} src={doctor.photo} size={56} />
         <div className="min-w-0 flex-1 flex flex-col gap-1">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <h3 className="font-title text-title-lg text-on-surface truncate">
-                {doctor.name}
-              </h3>
-              <p className="font-body text-body-md text-primary">{doctor.specialty}</p>
-            </div>
-            <span className="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums shrink-0">
-              <span
-                className="material-symbols-outlined text-warning text-body-lg"
-                style={{ fontVariationSettings: '"FILL" 1' }}
-                aria-hidden="true"
-              >
-                star
-              </span>
-              {doctor.rating}
-            </span>
+          <div className="flex items-center gap-2">
+            <Badge variant="mint" icon="verified">
+              BMDC Verified
+            </Badge>
           </div>
-          <p className="font-body text-body-sm text-on-surface-variant">{doctor.degrees}</p>
-          <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
-            {doctor.bmdc} · {doctor.experienceYears} yrs exp
+          <Link
+            href={`/doctors/${doctor.id}`}
+            className="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-100 truncate"
+          >
+            {doctor.name}
+          </Link>
+          <p className="font-body text-body-sm text-primary font-medium truncate">
+            {doctor.specialty}
+          </p>
+          <p className="font-body text-body-sm text-on-surface-variant truncate">
+            {doctor.degrees}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 font-body text-body-sm text-on-surface-variant">
-        <span className="inline-flex items-center gap-1">
-          <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-            local_hospital
-          </span>
-          {doctor.hospital}
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-            location_on
-          </span>
-          {doctor.area}, {doctor.city}
-        </span>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        {doctor.focusAreas.slice(0, 3).map((tag) => (
-          <Badge key={tag} variant="neutral">
-            {tag}
-          </Badge>
-        ))}
-      </div>
-
-      <div className="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+      {/* 2-col Experience & Next Slot box matching Stitch */}
+      <div className="grid grid-cols-2 gap-2.5 p-3 rounded-[8px] bg-surface border border-outline-variant">
         <div className="flex flex-col">
+          <span className="font-body text-body-sm text-on-surface-variant">Experience</span>
+          <span className="font-label text-label-md text-on-surface tabular-nums">
+            {doctor.experienceYears} Years
+          </span>
+        </div>
+        <div className="flex flex-col">
+          <span className="font-body text-body-sm text-on-surface-variant">Next Slot</span>
+          <span
+            className={`font-label text-label-md ${
+              doctor.availableToday ? "text-primary" : "text-on-surface"
+            }`}
+          >
+            {doctor.availableToday ? "Available Now" : "Tomorrow, 10:00 AM"}
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom: Fee + Book Appointment */}
+      <div className="flex items-center justify-between gap-3 pt-1">
+        <div className="flex flex-col">
+          <span className="font-body text-body-sm text-on-surface-variant">Consultation Fee</span>
           <span className="font-headline text-title-lg font-bold text-on-surface tabular-nums">
-            ৳{doctor.fee}
-          </span>
-          <span className="font-body text-body-sm text-on-surface-variant">
-            {doctor.availableToday ? (
-              <span className="inline-flex items-center gap-1 text-primary">
-                <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true" />
-                Available today
-              </span>
-            ) : (
-              "Next: Tomorrow"
-            )}
+            ৳ {doctor.fee.toLocaleString("en-IN")}
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href={`/doctors/${doctor.id}`}
-            className="px-3.5 py-2 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-100"
-          >
-            View Profile
-          </Link>
-          <Link
-            href={`/doctors/${doctor.id}#booking`}
-            className="px-3.5 py-2 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-100"
-          >
-            Book Now
-          </Link>
-        </div>
+        <Link
+          href={`/doctors/${doctor.id}#booking`}
+          className="inline-flex items-center justify-center px-4 py-2 rounded-[8px] bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-100 shrink-0"
+        >
+          Book Appointment
+        </Link>
       </div>
     </article>
   );

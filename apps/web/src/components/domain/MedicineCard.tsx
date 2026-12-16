@@ -1,72 +1,84 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import type { Medicine } from "@/types";
 import { useCart } from "@/lib/cart";
 import { Badge } from "@/components/ui/primitives";
 
 export function MedicineCard({ medicine }: { medicine: Medicine }) {
-  const { addItem } = useCart();
+  const { addItem, openCart } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+
+  function handleAdd() {
+    addItem(medicine, 1);
+    setJustAdded(true);
+    openCart();
+    window.setTimeout(() => setJustAdded(false), 1400);
+  }
 
   return (
-    <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-3 hover:border-primary transition-colors duration-100">
+    <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:border-primary transition-colors duration-100 flex flex-col gap-3">
+      {/* Top Row: OTC/Rx Badge + Manufacturer */}
       <div className="flex items-center justify-between gap-2">
-        {medicine.rxRequired ? (
-          <Badge variant="warning" icon="prescription">
-            Rx Required
-          </Badge>
-        ) : (
-          <Badge variant="primary">OTC</Badge>
-        )}
-        {medicine.stock <= 10 ? (
-          <Badge variant="error">Low Stock</Badge>
-        ) : (
-          <span className="inline-flex items-center gap-1 font-label text-label-md text-primary">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true" />
-            In Stock
-          </span>
-        )}
+        <Badge variant={medicine.rxRequired ? "warning" : "primary"}>
+          {medicine.rxRequired ? "Rx Required" : "OTC"}
+        </Badge>
+        <span className="font-body text-body-sm text-on-surface-variant truncate">
+          {medicine.manufacturer}
+        </span>
       </div>
 
-      <Link href={`/medicines/${medicine.id}`} className="flex flex-col gap-2 group">
+      {/* Product Image */}
+      <Link
+        href={`/medicines/${medicine.id}`}
+        className="block rounded-md overflow-hidden border border-outline-variant bg-surface"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={medicine.image}
           alt={`${medicine.brandName} ${medicine.strength}`}
-          className="w-full h-32 sm:h-36 object-cover rounded-[8px] border border-outline-variant bg-primary-container"
+          className="w-full h-32 object-cover"
         />
-        <div className="flex flex-col gap-0.5">
-          <h3 className="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-100">
-            {medicine.brandName}{" "}
-            <span className="font-normal text-on-surface-variant">
-              {medicine.strength}
-            </span>
-          </h3>
-          <p className="font-body text-body-sm text-on-surface-variant">
-            {medicine.genericName} · {medicine.manufacturer}
-          </p>
-        </div>
       </Link>
 
-      <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-        <div className="flex flex-col">
-          <span className="font-headline text-title-lg font-bold text-on-surface tabular-nums">
-            ৳{medicine.price}
-          </span>
-          <span className="font-body text-body-sm text-on-surface-variant">
-            {medicine.packSize}
-          </span>
-        </div>
+      {/* Title & Generic */}
+      <div className="flex flex-col gap-0.5">
+        <Link
+          href={`/medicines/${medicine.id}`}
+          className="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-100 truncate"
+        >
+          {medicine.brandName}
+        </Link>
+        <p className="font-body text-body-sm text-on-surface-variant truncate">
+          {medicine.genericName} · {medicine.strength} · {medicine.packSize}
+        </p>
+      </div>
+
+      {/* Price */}
+      <p className="font-headline text-headline-sm font-bold text-on-surface tabular-nums">
+        ৳ {medicine.price.toFixed(2)}
+      </p>
+
+      {/* Stacked Action Buttons matching Stitch */}
+      <div className="mt-auto flex flex-col gap-2">
         <button
           type="button"
-          onClick={() => addItem(medicine)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-100"
+          onClick={handleAdd}
+          disabled={medicine.stock <= 0}
+          className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-[8px] bg-primary text-on-primary font-label text-label-md hover:opacity-95 disabled:opacity-50 transition-colors duration-100"
         >
-          <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-            add_shopping_cart
+          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+            {justAdded ? "check" : "add_shopping_cart"}
           </span>
-          Add
+          {justAdded ? "Added" : "Add to Cart"}
         </button>
+        <Link
+          href={`/medicines/${medicine.id}`}
+          className="w-full inline-flex items-center justify-center py-2 px-3 rounded-[8px] bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-100"
+        >
+          Shop Now
+        </Link>
       </div>
     </article>
   );

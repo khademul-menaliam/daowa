@@ -208,7 +208,7 @@ export function DoctorsDirectory({ doctors }: { doctors: Doctor[] }) {
               </button>
             </div>
           ) : (
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
               {filtered.map((d) => <DoctorCard key={d.id} doctor={d} />)}
             </div>
           )}

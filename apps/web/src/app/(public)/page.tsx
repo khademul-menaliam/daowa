@@ -111,9 +111,9 @@ const trustFeatures = [
     desc: "Insulated transport for insulin, biologics, and temperature-sensitive Rx.",
   },
   {
-    icon: "lock",
-    title: "Encrypted PHI",
-    desc: "Private prescriptions and health records protected by strict RBAC.",
+    icon: "support_agent",
+    title: "24/7 Careline",
+    desc: "Pharmacist and support assistance around the clock.",
   },
 ];
 
@@ -408,6 +408,10 @@ export default async function HomePage() {
                     className="w-14 h-14 rounded-md object-cover object-top border border-outline-variant shrink-0 bg-primary-container"
                   />
                   <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                    <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary">
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true" />
+                      {d.availableToday ? "Available Now" : "Today, 4:30 PM"}
+                    </span>
                     <h3 className="font-title text-title-md text-on-surface truncate">{d.name}</h3>
                     <p className="font-body text-body-sm text-primary font-medium">
                       {d.specialty} · {d.degrees}
@@ -554,22 +558,15 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 10. Trust & Compliance Strip (Stitch #11) */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {/* 10. Trust & Compliance Strip (Stitch #11 — single mint container) */}
+        <section className="bg-primary-container/60 border border-outline-variant rounded-lg p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {trustFeatures.map((t) => (
-            <div
-              key={t.title}
-              className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-start gap-3"
-            >
-              <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  {t.icon}
-                </span>
+            <div key={t.title} className="flex flex-col gap-1.5">
+              <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">
+                {t.icon}
               </span>
-              <div className="flex flex-col gap-0.5">
-                <h3 className="font-title text-title-md text-on-surface">{t.title}</h3>
-                <p className="font-body text-body-sm text-on-surface-variant">{t.desc}</p>
-              </div>
+              <h3 className="font-title text-title-md text-on-surface">{t.title}</h3>
+              <p className="font-body text-body-sm text-on-surface-variant">{t.desc}</p>
             </div>
           ))}
         </section>
