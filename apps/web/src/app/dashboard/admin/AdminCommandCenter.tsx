@@ -322,7 +322,7 @@ export function AdminCommandCenter() {
                     <Badge
                       variant={
                         row.status === "Approved" || row.status === "License Verified"
-                          ? "success"
+                          ? "primary"
                           : "warning"
                       }
                     >
