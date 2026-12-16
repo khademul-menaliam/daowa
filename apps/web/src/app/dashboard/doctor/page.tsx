@@ -42,14 +42,15 @@ export default async function DoctorDashboardPage() {
         </div>
       </section>
 
-      <DoctorQueue queue={queue} />
-
-      <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      {/* 4 KPI cards at top matching Stitch */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard label="Total Patients" value="1,284" icon="groups" trend="+42 new this month" />
-        <StatCard label="In Queue" value="2" icon="pending_actions" sub="1 waiting, 1 in call" />
-        <StatCard label="Completed Today" value="5" icon="task_alt" trend="+1 vs avg" />
-        <StatCard label="Earnings Today" value="৳6,400" icon="payments" sub="After platform fee" />
+        <StatCard label="Today's Appointments" value="12" icon="calendar_month" sub="6 completed · 6 remaining" />
+        <StatCard label="Upcoming Consultations" value="18" icon="videocam" sub="Next: 4:30 PM · Tanvir Ahmed" />
+        <StatCard label="Total Earnings" value="৳ 1,84,200" icon="payments" sub="December 2026" />
       </section>
+
+      <DoctorQueue queue={queue} />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <section id="schedule" className="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4">

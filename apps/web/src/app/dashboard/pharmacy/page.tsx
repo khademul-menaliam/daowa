@@ -52,11 +52,14 @@ export default async function PharmacyDashboardPage() {
         </div>
       </section>
 
-      <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <StatCard label="Today's Sales" value="৳ 2,48,600" icon="payments" trend="+12.4%" sub="vs yesterday" />
-        <StatCard label="Orders Today" value="36" icon="receipt_long" trend="+4" sub="vs yesterday" />
-        <StatCard label="Low Stock Items" value={String(lowStock.length)} icon="warning" trendUp={false} trend="Needs restock" sub="≤ 20 units" />
-        <StatCard label="Prescription Orders" value="11" icon="prescription" sub="31% of orders" />
+      {/* 6 KPI cards in 3x2 grid matching Stitch */}
+      <section className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <StatCard label="Today's Sales" value="৳ 2,48,600" icon="payments" trend="+14.2% vs yesterday" sub="184 invoices" />
+        <StatCard label="Total Stock Value" value="৳ 48,92,400" icon="inventory_2" sub="3,420 active SKUs across 3 branches" />
+        <StatCard label="Pending Orders" value="14" icon="package_2" sub="6 online dispatch · 8 Rx review" />
+        <StatCard label="Low Stock Items" value="19" icon="warning" trendUp={false} trend="Below 20-unit reorder" />
+        <StatCard label="Near Expiry Items" value="11" icon="event_busy" trendUp={false} sub="Batches expiring within 60 days" />
+        <StatCard label="Branch Fulfillment" value="98.4%" icon="verified" trend="On-time dispatch across Dhaka" />
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">

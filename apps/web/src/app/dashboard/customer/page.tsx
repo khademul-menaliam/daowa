@@ -51,12 +51,12 @@ export default async function CustomerDashboardPage() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      {/* Stats (4-in-a-row matching Stitch) */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard label="Total Orders" value="18" icon="shopping_bag" sub="3 orders completed this month" />
-        <StatCard label="Upcoming Consultations" value="1" icon="event_available" sub="Tomorrow, 04:30 PM" />
-        <StatCard label="Prescriptions" value="3" icon="prescription" sub="1 active" />
-        <StatCard label="Saved Pharmacies" value="2" icon="local_pharmacy" sub="Dhanmondi, Gulshan 2" />
+        <StatCard label="Active Orders" value="2" icon="local_shipping" sub="1 out for delivery in Dhanmondi" />
+        <StatCard label="Upcoming Appointments" value="1" icon="event_available" sub="Today, 4:30 PM · Dr. Farhana" />
+        <StatCard label="Saved Prescriptions" value="6" icon="prescription" sub="Private · Pharmacist-verified" />
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">

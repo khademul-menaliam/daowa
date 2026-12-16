@@ -74,7 +74,7 @@ export default function LiveConsultationPage() {
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/doctor_farhana.jpg"
+                  src="/images/hero_doctor.jpg"
                   alt="Dr. Farhana Rahman on video"
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
                 />

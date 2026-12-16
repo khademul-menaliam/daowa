@@ -130,8 +130,8 @@ export function AdminCommandCenter() {
         </div>
       </section>
 
-      {/* 10 KPI Cards matching Stitch */}
-      <section className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+      {/* 10 KPI Cards in 5x2 grid matching Stitch */}
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <StatCard label="Total Revenue" value={metrics.total} icon="payments" trend="+16.4% MoM" />
         <StatCard label="E-commerce Revenue" value={metrics.ecom} icon="shopping_bag" sub="40.2% share" />
         <StatCard label="POS Revenue" value={metrics.pos} icon="point_of_sale" sub="59.8% share" />
