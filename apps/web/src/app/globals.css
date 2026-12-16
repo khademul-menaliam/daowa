@@ -133,6 +133,7 @@ body {
   width: 1em;
   height: 1em;
   line-height: 1;
+  box-sizing: content-box;
   overflow: hidden;
   white-space: nowrap;
   direction: ltr;

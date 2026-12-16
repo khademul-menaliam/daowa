@@ -32,12 +32,14 @@ export function MobileBottomNav() {
             }`}
           >
             <span
-              className={`material-symbols-outlined text-title-lg px-4 py-0.5 rounded-full ${
+              className={`inline-flex items-center justify-center px-3.5 py-1 rounded-full ${
                 active ? "bg-primary-container" : ""
               }`}
               aria-hidden="true"
             >
-              {item.icon}
+              <span className="material-symbols-outlined text-[20px]">
+                {item.icon}
+              </span>
             </span>
             {item.label}
           </Link>

@@ -10,10 +10,10 @@ dist/
 build/
 
 # Environment
-.env
 .env*.local
 
 # Logs & OS
 *.log
 .DS_Store
 Thumbs.db
+
