@@ -30,7 +30,7 @@ export default async function CustomerDashboardPage() {
             Welcome back, Tanvir Ahmed
           </h1>
           <p className="font-body text-body-md text-on-surface-variant">
-            Here is a quick view of your orders, consultations and prescriptions.
+            Track your medicine deliveries, join upcoming video consultations, and manage your private medical records.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -38,22 +38,22 @@ export default async function CustomerDashboardPage() {
             href="/medicines"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:opacity-95"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">medication</span>
-            Order Medicines
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            Upload Prescription
           </Link>
           <Link
             href="/doctors"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
-            Book a Doctor
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+            Book Doctor
           </Link>
         </div>
       </section>
 
       {/* Stats */}
       <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <StatCard label="Active Orders" value="1" icon="local_shipping" sub="Out for delivery" />
+        <StatCard label="Total Orders" value="18" icon="shopping_bag" sub="3 orders completed this month" />
         <StatCard label="Upcoming Consultations" value="1" icon="event_available" sub="Tomorrow, 04:30 PM" />
         <StatCard label="Prescriptions" value="3" icon="prescription" sub="1 active" />
         <StatCard label="Saved Pharmacies" value="2" icon="local_pharmacy" sub="Dhanmondi, Gulshan 2" />

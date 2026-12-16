@@ -16,27 +16,36 @@ export default async function DoctorDashboardPage() {
           <Avatar name="Dr. Farhana Rahman" src="/images/doctor_farhana.jpg" size={56} />
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-headline text-headline-md text-on-surface">Dr. Farhana Rahman</h1>
-              <Badge variant="mint" icon="verified">BMDC Verified</Badge>
+              <h1 className="font-headline text-headline-md text-on-surface">Clinical Practice Overview</h1>
+              <Badge variant="mint" icon="verified">Online · Accepting Consults</Badge>
             </div>
             <p className="font-body text-body-md text-on-surface-variant">
-              Clinical Practice Overview · Medicine Specialist · BMDC Reg. No. 78211
+              Dr. Farhana Rahman · Medicine &amp; Diabetes · BMDC Reg: A-48219
             </p>
           </div>
         </div>
-        <Link
-          href="/consult/c-1001"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:opacity-95"
-        >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
-          Open Consultation Room
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/doctors/dr-farhana-rahman#booking"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            Manage Slots
+          </Link>
+          <Link
+            href="/consult/c-1001"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:opacity-95"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+            Start Video Consult
+          </Link>
+        </div>
       </section>
 
       <DoctorQueue queue={queue} />
 
       <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <StatCard label="Today's Appointments" value="8" icon="calendar_month" trend="2 vs yesterday" />
+        <StatCard label="Total Patients" value="1,284" icon="groups" trend="+42 new this month" />
         <StatCard label="In Queue" value="2" icon="pending_actions" sub="1 waiting, 1 in call" />
         <StatCard label="Completed Today" value="5" icon="task_alt" trend="+1 vs avg" />
         <StatCard label="Earnings Today" value="৳6,400" icon="payments" sub="After platform fee" />

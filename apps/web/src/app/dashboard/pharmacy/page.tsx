@@ -24,9 +24,9 @@ export default async function PharmacyDashboardPage() {
     <div className="max-w-[1280px] mx-auto flex flex-col gap-6">
       <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="font-headline text-headline-md text-on-surface">Lazz Pharma</h1>
+          <h1 className="font-headline text-headline-md text-on-surface">Multi-Branch Pharmacy Overview</h1>
           <p className="font-body text-body-md text-on-surface-variant">
-            Multi-Branch Pharmacy Overview · DGDA License #DG-2019-48211
+            Showing authorized records for Lazz Pharma Group (Dhanmondi 27, Gulshan 2, Uttara Sector 7).
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -47,13 +47,13 @@ export default async function PharmacyDashboardPage() {
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:opacity-95"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">point_of_sale</span>
-            Open POS
+            Open POS Terminal
           </Link>
         </div>
       </section>
 
       <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <StatCard label="Today's Sales" value="৳42,850" icon="payments" trend="+12.4%" sub="vs yesterday" />
+        <StatCard label="Today's Sales" value="৳ 2,48,600" icon="payments" trend="+12.4%" sub="vs yesterday" />
         <StatCard label="Orders Today" value="36" icon="receipt_long" trend="+4" sub="vs yesterday" />
         <StatCard label="Low Stock Items" value={String(lowStock.length)} icon="warning" trendUp={false} trend="Needs restock" sub="≤ 20 units" />
         <StatCard label="Prescription Orders" value="11" icon="prescription" sub="31% of orders" />

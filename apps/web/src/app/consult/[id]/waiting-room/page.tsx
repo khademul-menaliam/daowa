@@ -19,8 +19,13 @@ export default function WaitingRoomPage() {
 
   return (
     <div className="min-h-screen bg-surface flex flex-col">
-      <header className="h-16 px-4 sm:px-8 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
-        <Logo />
+      <header className="h-14 px-4 sm:px-8 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Logo />
+          <span className="hidden sm:inline font-label text-label-md text-on-surface-variant">
+            Video Waiting Room · APT-8492
+          </span>
+        </div>
         <Link href="/doctors" className="font-label text-label-md text-primary hover:underline">
           Leave Waiting Room
         </Link>
@@ -31,7 +36,7 @@ export default function WaitingRoomPage() {
         <section className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col items-center text-center gap-5">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" aria-hidden="true" />
-            Waiting Room
+            You are next · #1 in Queue
           </span>
 
           <div className="relative">
@@ -76,7 +81,7 @@ export default function WaitingRoomPage() {
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">settings_voice</span>
-              Device &amp; Camera Test
+              Test Camera &amp; Mic
             </Link>
             <Link
               href="/consult/c-1001"
@@ -91,7 +96,7 @@ export default function WaitingRoomPage() {
               }`}
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">video_call</span>
-              Join Consultation
+              Join Consultation Room
             </Link>
           </div>
           {!ready && (

@@ -32,19 +32,29 @@ export default function DeviceTestPage() {
 
   return (
     <div className="min-h-screen bg-surface flex flex-col">
-      <header className="h-16 px-4 sm:px-8 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
-        <Logo />
-        <Link href="/consult/c-1001/waiting-room" className="font-label text-label-md text-primary hover:underline">
-          Back to Waiting Room
-        </Link>
+      <header className="h-14 px-4 sm:px-8 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Logo />
+          <span className="hidden sm:inline font-label text-label-md text-on-surface-variant">
+            Device &amp; Camera Test
+          </span>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+            WebRTC / LiveKit Ready
+          </span>
+          <Link href="/consult/c-1001/waiting-room" className="font-label text-label-md text-primary hover:underline">
+            Enter Waiting Room
+          </Link>
+        </div>
       </header>
 
       <main className="flex-1 max-w-[1100px] w-full mx-auto px-4 sm:px-8 py-8 flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <span className="font-label text-label-lg text-primary">Step 1 of 2</span>
-          <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">Device &amp; Camera Test</h1>
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">Check Your Audio &amp; Video</h1>
           <p className="font-body text-body-md text-on-surface-variant">
-            Check your camera, microphone and speaker so your consultation starts smoothly.
+            Confirm your devices before entering the consultation.
           </p>
         </div>
 
@@ -163,9 +173,9 @@ export default function DeviceTestPage() {
             <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
               <h2 className="font-title text-title-md text-on-surface">Connection check</h2>
               {[
-                { icon: "wifi", label: "Internet", value: "Stable · 24 Mbps", ok: true },
-                { icon: "videocam", label: "Camera", value: camTested ? "Ready" : "Not tested", ok: camTested },
-                { icon: "mic", label: "Microphone", value: micTesting ? "Detected" : "Not tested", ok: micTesting },
+                { icon: "wifi", label: "Network Latency", value: "24 ms · Strong", ok: true },
+                { icon: "videocam", label: "Camera", value: camTested ? "Video HD" : "Not tested", ok: camTested },
+                { icon: "mic", label: "Microphone", value: micTesting ? "Mic Working" : "Not tested", ok: micTesting },
                 { icon: "volume_up", label: "Speaker", value: "Ready", ok: true },
               ].map((row) => (
                 <div key={row.label} className="flex items-center justify-between gap-2">
@@ -185,7 +195,7 @@ export default function DeviceTestPage() {
               href="/consult/c-1001/waiting-room"
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] bg-primary text-on-primary font-label text-label-lg hover:opacity-95"
             >
-              Save &amp; Return to Waiting Room
+              Enter Waiting Room
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </Link>
           </aside>

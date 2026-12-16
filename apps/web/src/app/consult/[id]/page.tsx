@@ -14,7 +14,7 @@ const initialMessages = [
 export default function LiveConsultationPage() {
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
-  const [panel, setPanel] = useState<"chat" | "notes" | null>("chat");
+  const [panel, setPanel] = useState<"chat" | "medical" | "details" | null>("chat");
   const [messages, setMessages] = useState(initialMessages);
   const [draft, setDraft] = useState("");
   const [seconds, setSeconds] = useState(512);
@@ -155,11 +155,11 @@ export default function LiveConsultationPage() {
             </button>
             <button
               type="button"
-              onClick={() => setPanel(panel === "notes" ? null : "notes")}
-              aria-label="Toggle consultation notes"
-              aria-pressed={panel === "notes"}
+              onClick={() => setPanel(panel === "medical" ? null : "medical")}
+              aria-label="Toggle medical info"
+              aria-pressed={panel === "medical"}
               className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full hidden sm:flex items-center justify-center transition-colors duration-100 ${
-                panel === "notes" ? "bg-secondary text-on-secondary" : "bg-white/10 hover:bg-white/20"
+                panel === "medical" ? "bg-secondary text-on-secondary" : "bg-white/10 hover:bg-white/20"
               }`}
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
@@ -175,18 +175,35 @@ export default function LiveConsultationPage() {
           </div>
         </main>
 
-        {/* Side panel (desktop) */}
+        {/* Side panel (desktop) with Stitch 3 tabs: Chat | Medical Info | Details */}
         {panel && (
           <aside className="hidden lg:flex w-80 border-l border-white/10 bg-[#1b2c37] flex-col">
-            <div className="h-14 px-4 flex items-center justify-between border-b border-white/10">
-              <h2 className="font-title text-title-md">
-                {panel === "chat" ? "Consultation Chat" : "Doctor's Notes"}
-              </h2>
+            <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-white/10">
+              <div className="flex items-center gap-1 p-1 rounded-[8px] bg-white/5 flex-1">
+                {(
+                  [
+                    { id: "chat", label: "Chat" },
+                    { id: "medical", label: "Medical Info" },
+                    { id: "details", label: "Details" },
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setPanel(t.id)}
+                    className={`flex-1 py-1.5 px-2 rounded-[6px] font-label text-label-sm transition-colors duration-100 ${
+                      panel === t.id ? "bg-primary text-on-primary" : "text-white/70 hover:text-white"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={() => setPanel(null)}
                 aria-label="Close panel"
-                className="w-8 h-8 rounded-[8px] hover:bg-white/10 flex items-center justify-center"
+                className="w-8 h-8 rounded-[8px] hover:bg-white/10 flex items-center justify-center shrink-0"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
               </button>
@@ -222,18 +239,22 @@ export default function LiveConsultationPage() {
                   </button>
                 </form>
               </>
-            ) : (
+            ) : panel === "medical" ? (
               <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
-                <div className="p-3 rounded-md bg-white/5 border border-white/10 flex flex-col gap-2">
-                  <p className="font-label text-label-md text-white/60">Patient summary</p>
-                  <p className="font-title text-title-md">Tanvir Hasan · 34 · Male</p>
-                  <p className="font-body text-body-sm text-white/70">Fever with body ache for 3 days</p>
+                <div className="p-3 rounded-md bg-white/5 border border-white/10 flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 font-label text-label-sm text-secondary">
+                      <span className="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                      Authorized Patient Record
+                    </span>
+                    <span className="font-label text-label-sm text-white/60">Consent Active</span>
+                  </div>
+                  <p className="font-title text-title-md">Tanvir Ahmed · 32 yrs · Male</p>
                 </div>
                 {[
-                  { label: "Chief complaint", value: "Fever 101°F for 3 days, worse at night, mild body ache." },
+                  { label: "Known Allergies", value: "Penicillin (Mild rash)" },
+                  { label: "Current Medications", value: "Sergel 20mg, Vitamin D3" },
                   { label: "Assessment", value: "Viral fever — no red flag symptoms reported." },
-                  { label: "Plan", value: "Paracetamol 665mg every 8 hours as needed, hydration, rest." },
-                  { label: "Follow-up", value: "Return if fever lasts more than 5 days." },
                 ].map((n) => (
                   <div key={n.label} className="flex flex-col gap-1">
                     <p className="font-label text-label-md text-white/60">{n.label}</p>
@@ -241,10 +262,6 @@ export default function LiveConsultationPage() {
                   </div>
                 ))}
                 <div className="mt-auto flex flex-col gap-2">
-                  <label className="flex items-center gap-2 px-3 py-2 rounded-[8px] bg-white/5 border border-white/15 font-label text-label-md">
-                    <input type="checkbox" defaultChecked className="accent-secondary" />
-                    Send digital prescription after the call
-                  </label>
                   <Link
                     href="/consult/c-1001/completed"
                     className="w-full py-2.5 rounded-[8px] bg-primary text-on-primary font-label text-label-lg text-center"
@@ -252,6 +269,20 @@ export default function LiveConsultationPage() {
                     Finish Consultation
                   </Link>
                 </div>
+              </div>
+            ) : (
+              <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+                {[
+                  { label: "Booking ID", value: "DAOWA-APT-8492" },
+                  { label: "Scheduled", value: "16 Dec · 04:30 PM" },
+                  { label: "Physician", value: "Dr. Farhana Rahman (MBBS, FCPS)" },
+                  { label: "BMDC Reg", value: "A-48219" },
+                ].map((d) => (
+                  <div key={d.label} className="p-3 rounded-md bg-white/5 border border-white/10 flex flex-col gap-0.5">
+                    <span className="font-label text-label-sm text-white/60">{d.label}</span>
+                    <span className="font-title text-title-md text-white tabular-nums">{d.value}</span>
+                  </div>
+                ))}
               </div>
             )}
           </aside>
@@ -262,7 +293,7 @@ export default function LiveConsultationPage() {
       {panel && (
         <div className="lg:hidden fixed inset-x-0 bottom-0 z-50 h-[55vh] bg-surface-container-lowest text-on-surface rounded-t-lg border-t border-outline-variant flex flex-col">
           <div className="h-12 px-4 flex items-center justify-between border-b border-outline-variant">
-            <h2 className="font-title text-title-md">{panel === "chat" ? "Consultation Chat" : "Doctor's Notes"}</h2>
+            <h2 className="font-title text-title-md">{panel === "chat" ? "Consultation Chat" : panel === "medical" ? "Medical Info" : "Details"}</h2>
             <button type="button" onClick={() => setPanel(null)} aria-label="Close panel" className="w-8 h-8 flex items-center justify-center">
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
             </button>

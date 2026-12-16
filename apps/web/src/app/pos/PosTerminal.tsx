@@ -121,7 +121,7 @@ export function PosTerminal({ products }: { products: PosProduct[] }) {
               Pharmacy POS
             </span>
             <span className="hidden lg:inline font-body text-body-sm text-on-surface-variant truncate">
-              Lazz Pharma — Dhanmondi 27 · Counter 1
+              Lazz Pharma — Dhanmondi 27 · Register #02 · Open · Shift #SH-204
             </span>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -130,11 +130,11 @@ export function PosTerminal({ products }: { products: PosProduct[] }) {
             </span>
             <span className="hidden md:flex items-center gap-2 pl-3 border-l border-outline-variant">
               <span className="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline text-label-lg font-bold">
-                RU
+                TI
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="font-label text-label-md text-on-surface">Rahim Uddin</span>
-                <span className="font-body text-body-sm text-on-surface-variant">Cashier</span>
+                <span className="font-label text-label-md text-on-surface">Tariqul Islam</span>
+                <span className="font-body text-body-sm text-on-surface-variant">Cashier · Pharmacist</span>
               </span>
             </span>
             <Link
