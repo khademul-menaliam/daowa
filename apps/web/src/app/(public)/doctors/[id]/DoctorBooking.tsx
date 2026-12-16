@@ -48,7 +48,7 @@ export function DoctorBooking({ doctor }: { doctor: Doctor }) {
   if (confirmed) {
     const dateLabel = DATES.find((d) => d.id === date)?.label;
     return (
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-6">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
         <div className="max-w-2xl mx-auto w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col gap-5">
           <span className="self-start inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
             <span className="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
@@ -99,7 +99,7 @@ export function DoctorBooking({ doctor }: { doctor: Doctor }) {
   }
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-6">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-body-sm text-on-surface-variant flex-wrap">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span className="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>

@@ -16,7 +16,7 @@ export function MedicineDetail({
 }) {
   const { addItem, openCart } = useCart();
   const [qty, setQty] = useState(1);
-  const [tab, setTab] = useState<"description" | "dosage" | "side-effects" | "storage">("description");
+  const [tab, setTab] = useState<"product" | "composition" | "manufacturer" | "usage" | "safety">("product");
   const [added, setAdded] = useState(false);
 
   function handleAdd() {
@@ -27,14 +27,15 @@ export function MedicineDetail({
   }
 
   const tabs = [
-    { id: "description", label: "Description" },
-    { id: "dosage", label: "Dosage & Use" },
-    { id: "side-effects", label: "Side Effects" },
-    { id: "storage", label: "Storage" },
+    { id: "product", label: "Product Information" },
+    { id: "composition", label: "Composition" },
+    { id: "manufacturer", label: "Manufacturer Details" },
+    { id: "usage", label: "Approved Usage Information" },
+    { id: "safety", label: "Safety Information" },
   ] as const;
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-10 sm:gap-12">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-body-sm text-on-surface-variant flex-wrap">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span className="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
@@ -157,11 +158,18 @@ export function MedicineDetail({
                 {added ? "Added to Cart" : `Add to Cart · ৳${medicine.price * qty}`}
               </button>
               <Link
-                href="/doctors"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"
+                href="/medicines"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
-                Ask a Doctor
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                Shop Now
+              </Link>
+              <Link
+                href="/patient/login"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-lg hover:opacity-90"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+                Upload Rx
               </Link>
             </div>
             <p className="flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant">
@@ -202,19 +210,11 @@ export function MedicineDetail({
           ))}
         </div>
         <div className="p-5 sm:p-6 font-body text-body-md text-on-surface-variant max-w-3xl">
-          {tab === "description" && (
+          {tab === "product" && (
             <div className="flex flex-col gap-3">
               <h3 className="font-title text-title-md text-on-surface">Product Overview</h3>
               <p>{medicine.description}</p>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="p-3 rounded-[8px] bg-surface border border-outline-variant">
-                  <dt className="font-label text-label-md text-on-surface-variant">Active &amp; Excipient Composition</dt>
-                  <dd className="font-title text-title-md text-on-surface">{medicine.genericName} ({medicine.strength})</dd>
-                </div>
-                <div className="p-3 rounded-[8px] bg-surface border border-outline-variant">
-                  <dt className="font-label text-label-md text-on-surface-variant">Manufacturer Details</dt>
-                  <dd className="font-title text-title-md text-on-surface">{medicine.manufacturer}</dd>
-                </div>
                 <div className="p-3 rounded-[8px] bg-surface border border-outline-variant">
                   <dt className="font-label text-label-md text-on-surface-variant">Dosage form</dt>
                   <dd className="font-title text-title-md text-on-surface">{medicine.dosageForm}</dd>
@@ -226,7 +226,21 @@ export function MedicineDetail({
               </dl>
             </div>
           )}
-          {tab === "dosage" && (
+          {tab === "composition" && (
+            <div className="flex flex-col gap-3">
+              <h3 className="font-title text-title-md text-on-surface">Active &amp; Excipient Composition</h3>
+              <p>Active Ingredient: <span className="font-medium text-on-surface">{medicine.genericName}</span> ({medicine.strength}).</p>
+              <p className="text-body-sm">Formulated in {medicine.dosageForm.toLowerCase()} form for consistent bioavailability and clinical stability.</p>
+            </div>
+          )}
+          {tab === "manufacturer" && (
+            <div className="flex flex-col gap-3">
+              <h3 className="font-title text-title-md text-on-surface">Manufacturer Details</h3>
+              <p>Manufactured by <span className="font-medium text-on-surface">{medicine.manufacturer}</span> (DGDA-approved facility, Bangladesh).</p>
+              <p className="text-body-sm">Distributed via DAOWA verified partner pharmacy network ({medicine.pharmacy}).</p>
+            </div>
+          )}
+          {tab === "usage" && (
             <div className="flex flex-col gap-3">
               <h3 className="font-title text-title-md text-on-surface">Approved Usage Information</h3>
               <p>{medicine.dosage}</p>
@@ -235,9 +249,12 @@ export function MedicineDetail({
               </p>
             </div>
           )}
-          {tab === "side-effects" && (
-            <div className="flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-surface">Possible side effects</h3>
+          {tab === "safety" && (
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2">
+                <h3 className="font-title text-title-md text-on-surface">Safety &amp; Storage Information</h3>
+                <p>{medicine.storage}</p>
+              </div>
               <ul className="flex flex-col gap-2">
                 {medicine.sideEffects.map((s) => (
                   <li key={s} className="flex items-start gap-2">
@@ -246,13 +263,6 @@ export function MedicineDetail({
                   </li>
                 ))}
               </ul>
-              <p className="text-body-sm">Stop the medicine and seek medical help if you have a severe allergic reaction.</p>
-            </div>
-          )}
-          {tab === "storage" && (
-            <div className="flex flex-col gap-3">
-              <h3 className="font-title text-title-md text-on-surface">Safety &amp; Storage Information</h3>
-              <p>{medicine.storage}</p>
             </div>
           )}
         </div>

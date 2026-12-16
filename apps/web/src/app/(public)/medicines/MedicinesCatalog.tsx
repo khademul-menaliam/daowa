@@ -239,7 +239,7 @@ export function MedicinesCatalog({ medicines }: { medicines: Medicine[] }) {
   );
 
   return (
-    <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-6">
+    <div className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
       {/* Breadcrumb + title */}
       <section className="flex flex-col gap-4 pb-5 sm:pb-6 border-b border-outline-variant">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
